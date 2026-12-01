@@ -3,7 +3,7 @@
 Where the Keelson Store client finds its server.
 
 - `endpoints.json`: the current addresses. `serial` only ever goes up.
-- `endpoints.json.sig`: a detached Ed25519 signature (64 bytes) of the text `keelson-endpoints-v1` + a newline + the exact bytes of `endpoints.json`, made with the
+- `endpoints.json.sig`: a detached Ed25519 signature (base64, one line) of the text `keelson-endpoints-v1` + a newline + the exact bytes of `endpoints.json`, made with the
   Store's release key. **Not published yet.** A client must ignore `endpoints.json` unless this signature
   verifies against a release public key it already carries, and unless `serial` is not lower than the last
   one it accepted.
